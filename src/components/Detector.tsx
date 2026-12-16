@@ -342,6 +342,7 @@ export default function DetectionDashboard() {
 
                 {result?.method === "prob_mean" && (
                   <VStack gap="4" align="stretch">
+                    <Metric label="Detected language">{result.lang === "vi" ? "Vietnamese" : "English"}</Metric>
                     <Metric label="Mean token probability (prob_mean)">
                       {result.prob_mean.toFixed(4)}
                     </Metric>
@@ -372,7 +373,7 @@ export default function DetectionDashboard() {
                       </>
                     )}
                     <Text fontSize="xs" color="fg.subtle">
-                      Model: {result.model} · Logistic regression on {result.features.map((f) => f.replace(/^(perf|base)_/, "")).join(", ")}
+                      Model: {result.model} · {result.lang === "vi" ? "Vietnamese" : "English"} logistic regression on {result.features.map((f) => f.replace(/^(perf|base)_/, "")).join(", ")}
                       {result.cv_auc !== null ? ` (CV AUC ${result.cv_auc.toFixed(3)})` : ""}
                     </Text>
                   </VStack>

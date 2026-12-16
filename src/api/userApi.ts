@@ -155,6 +155,9 @@ interface DetectCommon {
 export interface ProbMeanResult extends DetectCommon {
   method: "prob_mean";
   model: string;
+  /** ngôn ngữ backend nhận ra, quyết định dùng mô hình hồi quy nào */
+  lang: "vi" | "en";
+  classifier: string;
   prob_mean: number;
   nll_mean: number;
   ppl: number;
