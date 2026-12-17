@@ -93,7 +93,7 @@ export interface DetechAI {
   sentence_std: number;
 }
 
-export type DetectMethodId = "prob_mean" | "fastgpt";
+export type DetectMethodId = "prob_mean" | "prob_mean_perf" | "fastgpt";
 
 export interface DetectMethod {
   id: DetectMethodId;
@@ -153,7 +153,9 @@ interface DetectCommon {
 }
 
 export interface ProbMeanResult extends DetectCommon {
-  method: "prob_mean";
+  /** prob_mean_perf: chỉ dùng đặc trưng từ LLM (prob_mean, nll_mean, ppl) */
+  method: "prob_mean" | "prob_mean_perf";
+  variant: "full" | "perf";
   model: string;
   /** ngôn ngữ backend nhận ra, quyết định dùng mô hình hồi quy nào */
   lang: "vi" | "en";

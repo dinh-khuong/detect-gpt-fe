@@ -44,6 +44,14 @@ const FALLBACK_METHODS: DetectMethod[] = [
     loaded: false,
   },
   {
+    id: "prob_mean_perf",
+    label: "Prob-Mean, LLM features only",
+    description: "Only prob_mean, NLL and perplexity from Qwen2.5-1.5B-Instruct; no text features (TTR, Flesch...).",
+    long_text: true,
+    default: false,
+    loaded: false,
+  },
+  {
     id: "fastgpt",
     label: "Fast-DetectGPT (RoBERTa)",
     description: "Legacy method: Fast-DetectGPT on roberta-large-mnli + classifier.",
@@ -292,7 +300,7 @@ export default function DetectionDashboard() {
                   </Alert.Root>
                 )}
 
-                {result?.method === "prob_mean" && result.chunks.length > 0 && (
+                {result && result.method !== "fastgpt" && result.chunks.length > 0 && (
                   <SegmentView text={analyzedText} chunks={result.chunks} />
                 )}
               </Stack>
@@ -324,7 +332,7 @@ export default function DetectionDashboard() {
                 </VStack>
               </Box>
 
-              {result?.method === "prob_mean" && result.warnings.length > 0 && (
+              {result && result.method !== "fastgpt" && result.warnings.length > 0 && (
                 <Alert.Root status="warning">
                   <Alert.Indicator />
                   <Alert.Content>
@@ -340,7 +348,7 @@ export default function DetectionDashboard() {
                 </Heading>
                 {!result && <Text fontSize="sm" color="fg.subtle">Run an analysis to see details.</Text>}
 
-                {result?.method === "prob_mean" && (
+                {result && result.method !== "fastgpt" && (
                   <VStack gap="4" align="stretch">
                     <Metric label="Detected language">{result.lang === "vi" ? "Vietnamese" : "English"}</Metric>
                     <Metric label="Mean token probability (prob_mean)">
